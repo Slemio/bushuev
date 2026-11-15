@@ -1,9 +1,11 @@
-﻿using TestingPlatform.Enums;
+﻿using System.ComponentModel.DataAnnotations;
+using TestingPlatform.Enums;
 
 namespace TestingPlatform.API.Requests.Test
 {
     public class CreateTestRequest
     {
+        [Required]
         public string Title { get; set; }
         public string Description { get; set; }
         public bool IsRepeatable { get; set; }
@@ -14,5 +16,11 @@ namespace TestingPlatform.API.Requests.Test
         public bool IsPublic { get; set; }
         public int PassingScore { get; set; }
         public int MaxAttempts { get; set; }
+
+        public List<int> StudentIds { get; set; } = new();
+        public List<int> GroupIds { get; set; } = new();
+        public List<int> CourseIds { get; set; } = new();
+        public List<int> DirectionIds { get; set; } = new();
+        public List<int> ProjectIds { get; set; } = new();
     }
 }

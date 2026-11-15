@@ -5,6 +5,7 @@ using TestingPlatform.API.Requests.Test;
 using TestingPlatform.API.Responses.Test;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
+using TestingPlatform.Application.Interfaces.TestingPlatform.Application.Interfaces;
 
 namespace TestingPlatform.Controllers;
 
@@ -13,9 +14,30 @@ namespace TestingPlatform.Controllers;
 public class TestsController(ITestRepository testRepository, IMapper mapper) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetTests()
+    public async Task<IActionResult> GetTests(
+        [FromQuery] bool? isPublic,
+        [FromQuery] List<int>? groupIds,
+        [FromQuery] List<int>? studentIds)
     {
-        var tests = await testRepository.GetAllAsync();
+        var tests = await testRepository.GetAllAsync(
+            isPublic,
+            groupIds ?? new List<int>(),
+            studentIds ?? new List<int>());
+
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+
+    [HttpGet("student/{studentId:int}")]
+    public async Task<IActionResult> GetTestsForStudent(int studentId)
+    {
+        var tests = await testRepository.GetAllForStudent(studentId);
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+
+    [HttpGet("recent")]
+    public async Task<IActionResult> GetTopRecent([FromQuery] int count = 5)
+    {
+        var tests = await testRepository.GetTopRecentAsync(count);
         return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
     }
 
@@ -32,7 +54,7 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
         var testDto = mapper.Map<TestDto>(request);
         var testId = await testRepository.CreateAsync(testDto);
 
-        return StatusCode(StatusCodes.Status201Created, new { Id = testId });
+        return CreatedAtAction(nameof(GetTestById), new { id = testId }, new { Id = testId });
     }
 
     [HttpPut]
@@ -49,4 +71,24 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
         await testRepository.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpGet("stats/by-type")]
+    public async Task<IActionResult> GetTestCountByType()
+        => Ok(await testRepository.GetTestCountByTypeAsync());
+
+    [HttpGet("stats/courses")]
+    public async Task<IActionResult> GetCourseStats()
+        => Ok(await testRepository.GetCourseStatsAsync());
+
+    [HttpGet("stats/directions")]
+    public async Task<IActionResult> GetDirectionAverages()
+        => Ok(await testRepository.GetDirectionAveragesAsync());
+
+    [HttpGet("stats/timeline")]
+    public async Task<IActionResult> GetTestTimeline()
+        => Ok(await testRepository.GetTestTimelineByPublicAsync());
+
+    [HttpGet("stats/top-groups")]
+    public async Task<IActionResult> GetTopGroups([FromQuery] int top = 10)
+        => Ok(await testRepository.GetTopGroupsByTestCountAsync(top));
 }

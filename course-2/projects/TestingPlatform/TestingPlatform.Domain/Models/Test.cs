@@ -33,17 +33,17 @@ namespace TestingPlatform.Models
         /// <summary>
         /// Когда создан
         /// </summary>
-        public DateTimeOffset CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
         /// <summary>
         /// Когда опубликован (стал доступен студентам)
         /// </summary>
-        public DateTimeOffset PublishedAt { get; set; }
+        public DateTime PublishedAt { get; set; }
 
         /// <summary>
         /// Срок выполнения теста
         /// </summary>
-        public DateTimeOffset Deadline { get; set; }
+        public DateTime Deadline { get; set; }
 
         /// <summary>
         /// Время на выполнение теста

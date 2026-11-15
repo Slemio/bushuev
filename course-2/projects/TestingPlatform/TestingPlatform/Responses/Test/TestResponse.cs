@@ -1,4 +1,5 @@
-﻿using TestingPlatform.Enums;
+﻿using TestingPlatform.Application.Dtos;
+using TestingPlatform.Enums;
 
 namespace TestingPlatform.API.Responses.Test
 {
@@ -16,5 +17,11 @@ namespace TestingPlatform.API.Responses.Test
         public bool IsPublic { get; set; }
         public int PassingScore { get; set; }
         public int MaxAttempts { get; set; }
+
+        public List<StudentDto> Students { get; set; }
+        public List<GroupDto> Groups { get; set; }
+        public List<CourseDto> Courses { get; set; }
+        public List<DirectionDto> Directions { get; set; }
+        public List<ProjectDto> Projects { get; set; }
     }
 }
