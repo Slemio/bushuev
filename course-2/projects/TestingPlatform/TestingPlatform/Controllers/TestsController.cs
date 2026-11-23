@@ -5,8 +5,6 @@ using TestingPlatform.API.Requests.Test;
 using TestingPlatform.API.Responses.Test;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
-using TestingPlatform.Application.Interfaces.TestingPlatform.Application.Interfaces;
-
 namespace TestingPlatform.Controllers;
 
 [ApiController]

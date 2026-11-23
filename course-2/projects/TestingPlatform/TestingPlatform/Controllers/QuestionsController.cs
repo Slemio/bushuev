@@ -1,50 +1,67 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TestingPlatform.API.Requests.Question;
+using TestingPlatform.API.Responses.Group;
+using TestingPlatform.API.Responses.Question;
+using TestingPlatform.Application.Dtos;
+using TestingPlatform.Application.Interfaces;
+using TestingPlatform.Infrastructure.Repositories;
 
 namespace TestingPlatform.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class QuestionsController : ControllerBase
+    public class QuestionsController(IQuestionRepository questionRepository, IMapper mapper) : ControllerBase
     {
         [HttpGet]
-        public IActionResult GetAllQuestions() => Ok("Список всех вопросов");
+        public async Task<IActionResult> GetAllQuestions()
+        {
+            var questions = await questionRepository.GetAllAsync();
+
+            return Ok(mapper.Map<IEnumerable<QuestionResponse>>(questions));
+        }
 
         [HttpGet("{id}")]
-        public IActionResult GetQuestionById([FromRoute] int id)
+        public async Task<IActionResult> GetQuestionById([FromRoute] int id)
         {
-            if (id == 1)
-                return Ok("Тест 1");
-            return NotFound();
+            var group = await questionRepository.GetByIdAsync(id);
+
+            return Ok(mapper.Map<QuestionResponse>(group));
         }
 
         [HttpGet("by-test/{testId}")]
-        public IActionResult GetQuestionsByTestId([FromRoute] int testId) 
-        { 
-           return Ok($"Вопросы для теста {testId}");
+        public async Task<IActionResult> GetQuestionsByTestId([FromRoute] int testId) 
+        {
+            var group = await questionRepository.GetByIdAsync(testId);
+
+            return Ok(mapper.Map<QuestionResponse>(group));
         }
 
-
         [HttpPost]
-        public IActionResult CreateQuestion()
+        public async Task<IActionResult> CreateQuestion([FromBody] CreateQuestionRequest request)
         {
-            return Created("/api/questions/1", "Вопрос создан");
+            var questionDto = mapper.Map<TestDto>(request);
+
+            var id = await questionRepository.CreateAsync(mapper.Map<QuestionDto>(questionDto));
+
+            return StatusCode(StatusCodes.Status201Created, new { Id = id });
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateQuestion([FromRoute] int id)
+        public async Task<IActionResult> UpdateQuestion([FromBody] UpdateQuestionRequest request)
         {
-            if (id <= 0) return BadRequest("Неккоректный id");
-            if (id != 1) return NotFound();
+            var questionDto = mapper.Map<TestDto>(request);
+
+            await questionRepository.UpdateAsync(mapper.Map<QuestionDto>(questionDto));
 
             return NoContent();
         }
 
         [HttpDelete("{id}")]
-        public IActionResult DeleteQuestion([FromRoute] int id)
+        public async Task<IActionResult> DeleteQuestion([FromRoute] int id)
         {
-            if (id <= 0) return BadRequest("Неккоректный id");
-            if (id != 1) return NotFound();
+            await questionRepository.DeleteAsync(id);
 
             return NoContent();
         }

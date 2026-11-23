@@ -5,13 +5,14 @@ namespace TestingPlatform.Infrastructure.Data
     public class AppDbContext : DbContext
     {
         public DbSet<User> Users => Set<User>();
-        public DbSet<Student> Students => Set<Student>();
+        public DbSet<Student> Students => Set<Student>(); // Урааа
         public DbSet<Project> Projects => Set<Project>();
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Direction> Directions => Set<Direction>();
         public DbSet<Course> Courses => Set<Course>();
         public DbSet<Test> Tests { get; set; }
         public DbSet<Answer> Answers { get; set; }
+        public DbSet<Question> Questions => Set<Question>();
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 

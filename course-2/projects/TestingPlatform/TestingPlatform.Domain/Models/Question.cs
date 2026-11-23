@@ -16,7 +16,7 @@ namespace TestingPlatform.Models
 
         public bool IsScoring { get; set; }
 
-        public int MaxScore { get; set; }
+        public int? MaxScore { get; set; }
 
         public int TestId { get; set; }
 

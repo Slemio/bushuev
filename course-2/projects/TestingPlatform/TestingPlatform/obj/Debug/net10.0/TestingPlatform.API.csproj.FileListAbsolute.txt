@@ -161,4 +161,3 @@ C:\Users\ЗС\Desktop\pazzle-portfolio\course-2\projects\TestingPlatform\Testing
 C:\Users\ЗС\Desktop\pazzle-portfolio\course-2\projects\TestingPlatform\TestingPlatform\bin\Debug\net10.0\TestingPlatform.Application.dll
 C:\Users\ЗС\Desktop\pazzle-portfolio\course-2\projects\TestingPlatform\TestingPlatform\bin\Debug\net10.0\TestingPlatform.Application.pdb
 C:\Users\ЗС\Desktop\pazzle-portfolio\course-2\projects\TestingPlatform\TestingPlatform\bin\Debug\net10.0\libman.json
-C:\Users\ЗС\Desktop\pazzle-portfolio\course-2\projects\TestingPlatform\TestingPlatform\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

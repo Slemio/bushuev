@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TestingPlatform.API.Middlewares;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Infrastructure.Data;
 using TestingPlatform.Infrastructure.Repositories;
@@ -18,6 +19,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 builder.Services.AddScoped<ITestRepository, TestRepository>();
 builder.Services.AddScoped<IAnswerRepository, AnswerRepository>();
+builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddAutoMapper(x => x.AddMaps("TestingPlatform.Infrastructure"));
 
 var app = builder.Build();
@@ -28,16 +30,14 @@ using (var scope = app.Services.CreateScope())
     db.Database.Migrate();
 }
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
-
+// Ничего
