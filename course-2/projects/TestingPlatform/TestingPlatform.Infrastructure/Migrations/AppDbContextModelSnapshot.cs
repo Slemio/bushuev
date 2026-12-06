@@ -173,7 +173,7 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("SubmittedAt")
+                    b.Property<DateTime?>("SubmittedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("TestId")
@@ -185,7 +185,7 @@ namespace TestingPlatform.Infrastructure.Migrations
 
                     b.HasIndex("TestId");
 
-                    b.ToTable("Attempt");
+                    b.ToTable("Attempts");
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.Course", b =>
@@ -334,7 +334,7 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("DurationMinutes")
+                    b.Property<int?>("DurationMinutes")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsPublic")
@@ -347,7 +347,7 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .HasColumnType("INTEGER")
                         .HasDefaultValue(false);
 
-                    b.Property<int>("MaxAttempts")
+                    b.Property<int?>("MaxAttempts")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("PassingScore")
@@ -396,7 +396,7 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.HasIndex("TestId", "AttemptId", "StudentId")
                         .IsUnique();
 
-                    b.ToTable("TestResult");
+                    b.ToTable("TestResults");
                 });
 
             modelBuilder.Entity("TestingPlatform.Models.UserAttemptAnswer", b =>

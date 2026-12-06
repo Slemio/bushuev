@@ -6,7 +6,7 @@
 
         public DateTime StartedAt { get; set; }
 
-        public DateTime SubmittedAt { get; set; }
+        public DateTime? SubmittedAt { get; set; }
 
         public int Score { get; set; }
 

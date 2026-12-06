@@ -19,8 +19,6 @@ public class User
     public UserRole Role { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    [JsonIgnore]
     public Student? Student { get; set; }
 }
 

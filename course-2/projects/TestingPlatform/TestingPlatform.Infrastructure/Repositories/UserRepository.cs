@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
+using BCrypt.Net;
 using Microsoft.EntityFrameworkCore;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
@@ -37,6 +38,7 @@ namespace TestingPlatform.Infrastructure.Repositories
             user.FirstName = userDto.FirstName;
             user.LastName = userDto.LastName;
             user.MiddleName = userDto.MiddleName;
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(userDto.Password);
 
             await appDbContext.AddAsync(user);
             await appDbContext.SaveChangesAsync();

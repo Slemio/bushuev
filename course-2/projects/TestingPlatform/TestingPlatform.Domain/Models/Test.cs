@@ -43,12 +43,12 @@ namespace TestingPlatform.Models
         /// <summary>
         /// Срок выполнения теста
         /// </summary>
-        public DateTime Deadline { get; set; }
+        public DateTime? Deadline { get; set; }
 
         /// <summary>
         /// Время на выполнение теста
         /// </summary>
-        public int DurationMinutes { get; set; }
+        public int? DurationMinutes { get; set; }
 
         /// <summary>
         /// Опубликован ли (доступен студнтам для прохождения)
@@ -63,7 +63,7 @@ namespace TestingPlatform.Models
         /// <summary>
         /// Максимальное количество попыток прохождения теста
         /// </summary>
-        public int MaxAttempts { get; set; }
+        public int? MaxAttempts { get; set; }
 
         /// <summary>
         /// Список вопросов в тесте

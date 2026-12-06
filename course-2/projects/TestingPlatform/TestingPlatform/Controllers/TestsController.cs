@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TestingPlatform.API.Requests.Test;
@@ -11,7 +12,8 @@ namespace TestingPlatform.Controllers;
 [Route("api/[controller]")]
 public class TestsController(ITestRepository testRepository, IMapper mapper) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet("manage")]
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> GetTests(
         [FromQuery] bool? isPublic,
         [FromQuery] List<int>? groupIds,
