@@ -10,6 +10,7 @@ namespace TestingPlatform.Application.Interfaces
     {
         Task<IEnumerable<TestDto>> GetAllAsync(bool? isPublic, List<int> groupIds, List<int> studentIds);
         Task<IEnumerable<TestDto>> GetAllForStudent(int studentId);
+        Task<TestDto> GetTestForStudentById(int id, int studentId);
         Task<IEnumerable<TestDto>> GetTopRecentAsync(int count = 5);
         Task<TestDto> GetByIdAsync(int id);
         Task<int> CreateAsync(TestDto test);

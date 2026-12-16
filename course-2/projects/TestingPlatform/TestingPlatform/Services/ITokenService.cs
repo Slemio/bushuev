@@ -5,5 +5,6 @@ namespace TestingPlatform.API.Services
     public interface ITokenService
     {
         string CreateAccessToken(AuthResponse authResponse);
+        string CreateRefreshToken();
     }
 }

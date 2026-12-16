@@ -1,11 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TestingPlatform.Domain.Models;
+using TestingPlatform.Enums;
 using TestingPlatform.Models;
 namespace TestingPlatform.Infrastructure.Data
 {
     public class AppDbContext : DbContext
     {
         public DbSet<User> Users => Set<User>();
-        public DbSet<Student> Students => Set<Student>(); 
+        public DbSet<Student> Students => Set<Student>();
         public DbSet<Project> Projects => Set<Project>();
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Direction> Directions => Set<Direction>();
@@ -15,6 +17,7 @@ namespace TestingPlatform.Infrastructure.Data
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Attempt> Attempts => Set<Attempt>();
         public DbSet<TestResult> TestResults => Set<TestResult>();
+        public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -244,7 +247,34 @@ namespace TestingPlatform.Infrastructure.Data
 
                 e.HasIndex(x => new { x.TestId, x.AttemptId, x.StudentId }).IsUnique();
             });
+
+            modelBuilder.Entity<RefreshToken>(e =>
+            {
+                e.HasKey(rt => rt.Id);
+                e.HasIndex(rt => rt.TokenHash).IsUnique();
+                e.Property(rt => rt.TokenHash).IsRequired();
+                e.Property(rt => rt.UserId).IsRequired();
+
+                e.HasOne(rt => rt.User)
+                    .WithMany(u => u.RefreshTokens)
+                    .HasForeignKey(rt => rt.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<User>().HasData(
+               new User
+               {
+                   Id = 100,
+                   FirstName = "Иван",
+                   MiddleName = "Иванович",
+                   LastName = "Иванов",
+                   Login = "manager",
+                   Email = "manager@local",
+                   PasswordHash = "$2a$11$pThhbbceEToQ9dK9L/7yo.hZ/hi6Kg4mlXa5Z0X8T3OF61O0wHGUW", // manager
+                   Role = UserRole.Manager,
+                   CreatedAt = DateTime.UtcNow
+               }
+               );
         }
     }
-
 }

@@ -49,6 +49,34 @@ namespace TestingPlatform.Infrastructure.Repositories
             return mapper.Map<IEnumerable<TestDto>>(tests);
         }
 
+        public async Task<TestDto> GetTestForStudentById(int id, int studentId)
+        {
+            var test = await appDbContext.Tests
+                .Include(test => test.Directions)
+                .Include(test => test.Courses)
+                .Include(test => test.Groups)
+                .Include(test => test.Projects)
+                .Include(test => test.Students)
+                .ThenInclude(student => student.User)
+                .AsNoTracking()
+                .Where(t => t.IsPublic)
+                .Where(t => t.Id == id)
+                 .Where(t => t.Students.Any(s => s.Id == studentId)
+                 || t.Groups.Any(g => g.Students.Any(s => s.Id == studentId))
+                 || t.Courses.Any(c => c.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                 || t.Projects.Any(p => p.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                 || t.Directions.Any(d => d.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+        )
+                .FirstOrDefaultAsync();
+
+            if (test == null)
+            {
+                throw new Exception("Тест не найден или недоступен студенту.");
+            }
+
+            return mapper.Map<TestDto>(test);
+        }
+
         public async Task<IEnumerable<TestDto>> GetTopRecentAsync(int count = 5)
         {
             var tests = await appDbContext.Tests

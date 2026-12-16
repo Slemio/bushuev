@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TestingPlatform.API.Extensions;
 using TestingPlatform.API.Requests.Test;
 using TestingPlatform.API.Responses.Test;
 using TestingPlatform.Application.Dtos;
@@ -27,11 +28,28 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
         return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
     }
 
-    [HttpGet("student/{studentId:int}")]
-    public async Task<IActionResult> GetTestsForStudent(int studentId)
+    [HttpGet("available/{id:int}")]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> GetTestsForStudent()
     {
+        var studentId = HttpContext.TryGetUserId();
+
         var tests = await testRepository.GetAllForStudent(studentId);
+
         return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+
+    [HttpGet("available/{id:int}")]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> GetTestForStudentById(int id)
+    {
+        var studentId = HttpContext.TryGetUserId();
+        var test = await testRepository.GetTestForStudentById(id, studentId);
+
+        if (test == null)
+            return NotFound();
+
+        return Ok(mapper.Map<TestResponse>(test));
     }
 
     [HttpGet("recent")]

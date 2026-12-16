@@ -2,7 +2,9 @@
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
+using TestingPlatform.API.Constants;
 using TestingPlatform.API.Responses.Auth;
 using TestingPlatform.API.Settings;
 
@@ -22,12 +24,14 @@ namespace TestingPlatform.API.Services
         public string CreateAccessToken(AuthResponse authResponse)
         {
             var claims = new List<Claim>
-       {
-           new Claim(ClaimTypes.NameIdentifier, authResponse.Id.ToString()),
-           new Claim(ClaimTypes.Name, authResponse.Login),
-           new Claim(ClaimTypes.Email, authResponse.Email ?? string.Empty),
-           new Claim(ClaimTypes.Role, authResponse.Role.ToString())
-       };
+   {
+       new Claim(ClaimTypes.NameIdentifier, authResponse.Id.ToString()),
+       new Claim(ClaimTypes.Name, authResponse.Login),
+       new Claim(ClaimTypes.Email, authResponse.Email ?? string.Empty),
+       new Claim(ClaimTypes.Role, authResponse.Role.ToString()),
+   };
+            if (authResponse.Student != null)
+                claims.Add(new Claim(TestingPlatformClaimTypes.StudentId, authResponse.Student.Id.ToString()));
 
             var credentials = new SigningCredentials(new SymmetricSecurityKey(_key), SecurityAlgorithms.HmacSha256);
             var expires = DateTime.UtcNow.AddMinutes(_settings.AccessTokenMinutes);
@@ -41,6 +45,15 @@ namespace TestingPlatform.API.Services
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+
+        public string CreateRefreshToken()
+        {
+            var random = new byte[32];
+            using var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(random);
+            return Convert.ToBase64String(random);
         }
     }
 }

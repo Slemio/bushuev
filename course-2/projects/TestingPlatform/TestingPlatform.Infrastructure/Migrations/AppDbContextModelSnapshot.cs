@@ -133,6 +133,38 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.ToTable("test_students", (string)null);
                 });
 
+            modelBuilder.Entity("TestingPlatform.Domain.Models.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("TestingPlatform.Models.Answer", b =>
                 {
                     b.Property<int>("Id")
@@ -618,6 +650,17 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TestingPlatform.Domain.Models.RefreshToken", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("TestingPlatform.Models.Answer", b =>
                 {
                     b.HasOne("TestingPlatform.Models.Question", "Question")
@@ -821,6 +864,8 @@ namespace TestingPlatform.Infrastructure.Migrations
 
             modelBuilder.Entity("User", b =>
                 {
+                    b.Navigation("RefreshTokens");
+
                     b.Navigation("Student");
                 });
 #pragma warning restore 612, 618

@@ -1,4 +1,5 @@
-﻿using TestingPlatform.Enums;
+﻿using TestingPlatform.API.Responses.Student;
+using TestingPlatform.Enums;
 
 namespace TestingPlatform.API.Responses.Auth
 {
@@ -11,5 +12,6 @@ namespace TestingPlatform.API.Responses.Auth
         public string MiddleName { get; set; }
         public string LastName { get; set; }
         public UserRole Role { get; set; }
+        public StudentResponse? Student { get; set; }
     }
 }
